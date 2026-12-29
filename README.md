@@ -3,6 +3,9 @@
 AI scribe for medical practices, built as portfolio proof for AI Engineer
 roles in healthtech. Draft first, human approves, every decision audited.
 
+Live demo: https://praxisnote.meowlabs.id (synthetic data only, not for
+clinical use)
+
 A consultation transcript (German or English) becomes a structured draft:
 complaint, finding, diagnosis, action, follow-up, urgency, billing code
 suggestion. Every field carries confidence and, where possible, the source

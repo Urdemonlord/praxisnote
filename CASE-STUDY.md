@@ -91,7 +91,7 @@ cost rules", with calibration and coverage reported for both.
   review, and regulatory work.
 - Billing codes are fictional placeholders. Real EBM or GOÄ mapping
   is a domain project of its own.
-- PraxisNote runs locally as an MVP with a single-file frontend.
+- PraxisNote is live as a demo at praxisnote.meowlabs.id with a single-file frontend. Source: github.com/Urdemonlord/praxisnote.
   TRIAGE.AI is a private repository. Neither is a certified medical
   product, and neither claims to be.
 
