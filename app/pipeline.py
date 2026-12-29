@@ -224,6 +224,12 @@ def extract_llm(text):
                 if name in diag or diag in name:
                     billing = code
                     break
+        if not billing:  # shared significant word, e.g. bronchitis
+            diag_words = {w for w in re.findall(r"[a-zäöüß]{5,}", diag)}
+            for name, code in DIAGNOSIS_TO_BILLING.items():
+                if diag_words & set(re.findall(r"[a-zäöüß]{5,}", name)):
+                    billing = code
+                    break
     out["billing_code"] = {"value": billing,
                            "confidence": 0.75 if billing else 0.2,
                            "source_quote": None}
