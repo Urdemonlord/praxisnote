@@ -42,6 +42,27 @@ class TestPipeline(unittest.TestCase):
         self.assertNotIn("a@b.de", clean)
         self.assertGreaterEqual(n, 3)
 
+    def test_rate_limit_blocks_after_cap(self):
+        import os
+        os.environ["PRAXISNOTE_DB"] = "/tmp/praxisnote-test.db"
+        from fastapi import HTTPException
+        from app import main
+
+        class FakeClient:
+            host = "203.0.113.9"
+
+        class FakeRequest:
+            headers = {}
+            client = FakeClient()
+
+        main._hits.clear()
+        for _ in range(main.RATE_LIMIT_PER_HOUR):
+            main.check_rate_limit(FakeRequest())
+        with self.assertRaises(HTTPException) as ctx:
+            main.check_rate_limit(FakeRequest())
+        self.assertEqual(ctx.exception.status_code, 429)
+        main._hits.clear()
+
     def test_missing_fields_not_invented(self):
         result = self.pipeline.run(
             "Patient reports mild headache since this morning, nothing else.")

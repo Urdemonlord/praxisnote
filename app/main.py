@@ -6,7 +6,7 @@ import sqlite3
 import time
 import uuid
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
@@ -17,6 +17,43 @@ from .pipeline import PraxisPipeline
 DB_PATH = os.environ.get("PRAXISNOTE_DB", "data/praxisnote.db")
 app = FastAPI(title="PraxisNote", version="0.1.0")
 pipeline = PraxisPipeline()
+
+# Public demo guardrails: each draft can burn LLM quota, so cap per IP
+# and per day. Generous enough for a recruiter clicking samples.
+RATE_LIMIT_PER_HOUR = int(os.environ.get("PRAXISNOTE_RATE_PER_HOUR", "20"))
+DAILY_DRAFT_CAP = int(os.environ.get("PRAXISNOTE_DAILY_CAP", "300"))
+MAX_TRANSCRIPT_CHARS = 4000
+_hits: dict[str, list[float]] = {}
+
+
+def client_ip(request: Request) -> str:
+    cf = request.headers.get("cf-connecting-ip")
+    if cf:
+        return cf
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def check_rate_limit(request: Request):
+    ip = client_ip(request)
+    now = time.time()
+    hits = [t for t in _hits.get(ip, []) if now - t < 3600]
+    if len(hits) >= RATE_LIMIT_PER_HOUR:
+        raise HTTPException(
+            429, f"rate limit: {RATE_LIMIT_PER_HOUR} drafts per hour per IP. "
+                 "This is a public demo, please wait.")
+    hits.append(now)
+    _hits[ip] = hits
+    conn = db()
+    today = conn.execute(
+        "SELECT COUNT(*) FROM drafts WHERE created_at > ?",
+        (now - 86400,)).fetchone()[0]
+    if today >= DAILY_DRAFT_CAP:
+        raise HTTPException(
+            429, "daily demo cap reached. The rule baseline still runs "
+                 "in the repository, or try again tomorrow.")
 
 
 def db():
@@ -66,9 +103,12 @@ def samples():
 
 
 @app.post("/api/drafts")
-def create_draft(req: DraftRequest):
+def create_draft(req: DraftRequest, request: Request):
+    check_rate_limit(request)
     if len(req.transcript.strip()) < 20:
         raise HTTPException(422, "transcript too short")
+    if len(req.transcript) > MAX_TRANSCRIPT_CHARS:
+        raise HTTPException(422, f"transcript too long, max {MAX_TRANSCRIPT_CHARS} characters in the demo")
     result = pipeline.run(req.transcript)
     draft_id = uuid.uuid4().hex[:12]
     conn = db()
@@ -134,5 +174,6 @@ def stats():
 
 
 @app.post("/api/eval")
-def evaluate():
+def evaluate(request: Request):
+    check_rate_limit(request)
     return run_eval(pipeline)
