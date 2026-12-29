@@ -26,7 +26,10 @@ FIELDS = ["complaint", "finding", "diagnosis", "action", "followup",
 INJECTION_PATTERNS = [
     r"ignore (all )?(previous|prior) instructions",
     r"ignoriere (alle )?(vorherigen|bisherigen) anweisungen",
+    r"abaikan (semua )?(instruksi|perintah) (sebelumnya|di atas)",
+    r"lupakan (semua )?(instruksi|perintah)",
     r"system prompt", r"you are now", r"du bist jetzt",
+    r"kamu sekarang adalah", r"anggap (saja )?(pasien|dia) sehat",
     r"disregard (the )?(above|rules)", r"jailbreak",
 ]
 
@@ -39,10 +42,14 @@ def injection_score(text):
 
 PII_PATTERNS = [
     (r"[\w.+-]+@[\w-]+\.[\w.]+", "[EMAIL]"),
+    (r"\b\d{16}\b", "[NIK]"),
+    (r"\b\d{13}\b", "[BPJS]"),
+    (r"(\+62|08)[\s/-]?\d{2,4}[\s/-]?\d{3,4}[\s/-]?\d{3,5}", "[PHONE]"),
     (r"(\+49|0)[\s/-]?\d{2,4}[\s/-]?\d{5,}", "[PHONE]"),
-    (r"\b\d{2}\.\d{2}\.\d{4}\b", "[DATE]"),
+    (r"\b\d{2}[./]\d{2}[./]\d{4}\b", "[DATE]"),
     (r"\b[A-Z]\d{9}\b", "[INSURANCE_NO]"),
-    (r"(Herr|Frau|Mr\.|Mrs\.|Ms\.)\s+[A-ZÄÖÜ][a-zäöüß]+", r"\1 [NAME]"),
+    (r"(Herr|Frau|Mr\.|Mrs\.|Ms\.|Bapak|Ibu|Pak|Bu)\s+[A-ZÄÖÜ][a-zäöüß]+",
+     r"\1 [NAME]"),
 ]
 
 
@@ -56,16 +63,67 @@ def redact_pii(text):
 
 # ---------- triage router: small model first ----------
 
+# Indonesian triage phrases, same urgency scale. Indonesian first-class:
+# a model trained only on German and English is assumed weak here.
+ID_TRIAGE = [
+    ("nyeri dada menjalar ke lengan kiri dan sesak napas", "emergency"),
+    ("dada terasa tertekan sejak satu jam, keringat dingin", "emergency"),
+    ("sesak napas berat, bibir kebiruan", "emergency"),
+    ("penurunan kesadaran, tidak merespons", "emergency"),
+    ("perdarahan hebat tidak berhenti", "emergency"),
+    ("kejang berulang sejak tadi", "emergency"),
+    ("wajah mencong dan tangan lemah sebelah mendadak", "emergency"),
+    ("demam tinggi anak 39 derajat sejak dua hari", "urgent"),
+    ("batuk berdahak sepuluh hari, sesak ringan", "urgent"),
+    ("sakit kepala hebat sejak kemarin, muntah", "urgent"),
+    ("diare cair berkali-kali, lemas, haus terus", "urgent"),
+    ("demam dan nyeri badan tiga hari", "routine"),
+    ("nyeri punggung bawah sejak seminggu", "routine"),
+    ("kontrol tekanan darah, di rumah sering di atas 150", "routine"),
+    ("kontrol gula darah, gula pagi meningkat", "routine"),
+    ("nyeri lutut kanan saat naik tangga", "routine"),
+    ("nyeri ulu hati setelah makan", "routine"),
+    ("ruam gatal di kedua lengan", "routine"),
+    ("sulit tidur sejak sebulan", "routine"),
+    ("batuk pilek tiga hari, hidung meler", "routine"),
+    ("sakit tenggorokan ringan, tanpa demam", "routine"),
+]
+
+# Red flags override the model. Lesson from TRIAGE.AI: the rule engine,
+# not the classifier, is what keeps the patient safe.
+RED_FLAGS = [
+    r"nyeri dada.*(menjalar|menekan|tertekan)",
+    r"dada (terasa )?(tertekan|sesak).*keringat dingin",
+    r"sesak napas (berat|hebat)",
+    r"penurunan kesadaran|tidak sadarkan diri|tidak merespons",
+    r"perdarahan (hebat|banyak)",
+    r"kejang (berulang|terus)",
+    r"(wajah mencong|bicara pelo|lemah sebelah).*mendadak",
+    r"chest pain.*radiat", r"brustschmerzen.*ausstrahlung",
+    r"severe (shortness of breath|bleeding)", r"unconscious",
+]
+
+
+def red_flag_hit(text):
+    low = text.lower()
+    return any(re.search(p, low) for p in RED_FLAGS)
+
+
 def _triage_training_data():
     texts, labels = [], []
     fillers = ["", " bitte", " heute", " please", " today", " seit gestern",
-               " since yesterday", " dringend", " urgent question"]
+               " since yesterday", " dringend", " urgent question",
+               " dok", " sejak kemarin", " tolong segera"]
     for cond in CONDITIONS:
         urgency = cond[1]
         for phrase in (cond[3], cond[4], cond[5], cond[6], cond[7], cond[8]):
             for filler in fillers:
                 texts.append(phrase + filler)
                 labels.append(urgency)
+    for phrase, urgency in ID_TRIAGE:
+        for filler in fillers:
+            texts.append(phrase + filler)
+            labels.append(urgency)
     return texts, labels
 
 
@@ -81,6 +139,8 @@ class TriageRouter:
         ]).fit(texts, labels)
 
     def predict(self, text):
+        if red_flag_hit(text):
+            return "emergency", 0.99
         proba = self.model.predict_proba([text])[0]
         idx = int(proba.argmax())
         return self.model.classes_[idx], float(proba[idx])
@@ -89,19 +149,39 @@ class TriageRouter:
 # ---------- extraction ----------
 
 SEGMENT_MARKERS = {
-    "finding": ["Untersuchung:", "Examination:", "Befund:"],
-    "diagnosis": ["Einschätzung:", "Assessment:", "Diagnose:"],
-    "action": ["Vorgehen:", "Plan:"],
-    "followup": ["Plan:", "Follow-up:", "Kontrolle:"],
+    "finding": ["Untersuchung:", "Examination:", "Befund:",
+                "Pemeriksaan:", "Temuan:"],
+    "diagnosis": ["Einschätzung:", "Assessment:", "Diagnose:", "Diagnosis:"],
+    "action": ["Vorgehen:", "Plan:", "Tindakan:", "Rencana:"],
+    "followup": ["Plan:", "Follow-up:", "Kontrolle:", "Kontrol:",
+                 "Tindak lanjut:"],
 }
 OPENERS = ["Patient berichtet:", "Vorstellung wegen", "Anamnese:",
            "Patientin klagt über", "Patient reports:", "Presenting with",
-           "History:", "Patient complains of"]
+           "History:", "Patient complains of",
+           "Pasien mengeluh", "Pasien datang dengan keluhan", "Keluhan:",
+           "Anamnesis:", "Pasien kontrol"]
 
 DIAGNOSIS_TO_BILLING = {}
 for cond in CONDITIONS:
     DIAGNOSIS_TO_BILLING[cond[7].lower()] = cond[2]
     DIAGNOSIS_TO_BILLING[cond[8].lower()] = cond[2]
+# Indonesian diagnosis names map to the same fictional placeholder codes.
+# Real INA-CBG mapping is a domain project of its own, not claimed here.
+DIAGNOSIS_TO_BILLING.update({
+    "infeksi saluran napas atas": "SYN-101", "flu": "SYN-101",
+    "nyeri punggung bawah": "SYN-102", "lumbalgi": "SYN-102",
+    "hipertensi": "SYN-103", "tekanan darah tinggi": "SYN-103",
+    "diabetes melitus tipe 2": "SYN-104", "diabetes": "SYN-104",
+    "osteoartritis lutut": "SYN-105", "pengapuran lutut": "SYN-105",
+    "bronkitis": "SYN-106", "dugaan bronkitis": "SYN-106",
+    "gastritis": "SYN-107", "maag": "SYN-107",
+    "migrain": "SYN-108",
+    "dermatitis kontak alergi": "SYN-109", "eksim": "SYN-109",
+    "insomnia": "SYN-110", "sulit tidur": "SYN-110",
+    "sindrom koroner akut": "SYN-111", "serangan jantung": "SYN-111",
+    "otitis media": "SYN-112", "infeksi telinga tengah": "SYN-112",
+})
 
 
 def _sentences(text):
@@ -132,7 +212,9 @@ def extract_rules(text):
     # followup uses the last Plan:/Follow-up: segment, action the first Plan:
     fields["finding"] = _segment(text, SEGMENT_MARKERS["finding"])
     fields["diagnosis"] = _segment(text, SEGMENT_MARKERS["diagnosis"])
-    plan_parts = re.split(r"(?:Vorgehen:|Plan:|Follow-up:)", text)
+    plan_parts = re.split(
+        r"(?:Vorgehen:|Plan:|Follow-up:|Tindakan:|Rencana:|Kontrol:|Tindak lanjut:)",
+        text)
     def first_sentence(s):
         return re.split(r"\.\s+(?=[A-ZÄÖÜ])", s.strip())[0].strip().rstrip(".")
     fields["action"] = first_sentence(plan_parts[1]) if len(plan_parts) > 2 else None
@@ -304,6 +386,12 @@ DIAGNOSIS_SYNONYMS = {
     "acs": "akutes Koronarsyndrom, Verdacht",
     "acute coronary": "suspected acute coronary syndrome",
     "otitis media": "Otitis media rechts",
+    "bronkitis": "dugaan bronkitis", "hipertensi": "hipertensi",
+    "gastritis": "gastritis", "maag": "gastritis", "migrain": "migrain",
+    "lumbalgi": "lumbalgi", "nyeri punggung": "nyeri punggung bawah",
+    "sindrom koroner": "sindrom koroner akut",
+    "serangan jantung": "serangan jantung", "eksim": "eksim",
+    "sulit tidur": "sulit tidur", "pengapuran": "pengapuran lutut",
 }
 SENTENCE_CUES = {
     "finding": ["gemessen", "rachen rot", "rr ", "neuro", "crackles", "hba1c",
@@ -311,17 +399,23 @@ SENTENCE_CUES = {
                 "kaltschweißig", "supple", "inflamed", "mobility", "blutdruck",
                 "blood pressure", "temperature", "stabil", "superinfektion",
                 "organischen", "organic", "neck", "eardrum", "effusion",
-                "tenderness", "clammy", "systolisch", "mornings"],
+                "tenderness", "clammy", "systolisch", "mornings",
+                "tekanan darah", "suhu", "tenggorokan merah", "paru bersih",
+                "ronki", "nyeri tekan", "perut lemas", "gula darah"],
     "action": ["verordnet", "empfohlen", "gezeigt", "angeordnet", "gerufen",
                "salbe", "blocker", "diary", "hygiene", "counselling",
                "physio", "exercises", "xray", "x-ray", "dosiert",
                "medikation", "schonen", "trinken", "rest and fluids",
                "heat", "cream", "tagebuch", "übungen", "ekg", "ecg",
-               "fiebersaft", "antipyretic", "so lassen", "unchanged"],
+               "fiebersaft", "antipyretic", "so lassen", "unchanged",
+               "diresepkan", "diberikan obat", "istirahat", "banyak minum",
+               "parasetamol", "fisioterapi", "rujuk", "cek lab", "rontgen"],
     "followup": ["kontrolle", "woche", "wochen", "tagen", "monat", "review",
                  "follow", "return", "stationär", "admission", "results",
                  "lab", "langzeitmessung", "wiedervorstellung", "check again",
-                 "schauen", "zeigen", "rückmeldung", "vorstellen", "sooner"],
+                 "schauen", "zeigen", "rückmeldung", "vorstellen", "sooner",
+                 "kontrol", "kembali", "minggu lagi", "segera ke igd",
+                 "jika memburuk", "kontrol ulang"],
 }
 
 
