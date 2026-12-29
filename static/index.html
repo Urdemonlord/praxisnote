@@ -168,17 +168,18 @@
 
   <section class="card">
     <h2>Diukur, bukan diklaim: dikte berantakan</h2>
-    <p class="meta" style="margin-top:0">30 kasus berantakan tanpa penanda struktur, penuh kata pengisi, urutan
+    <p class="meta" style="margin-top:0">30 kasus dikte Indonesia berantakan tanpa penanda struktur, penuh kata pengisi, urutan
     acak. Token F1 per kolom. LLM layak biayanya untuk bahasa berantakan.
     Model triase kecil menyamainya di urgensi dengan biaya CPU.</p>
     <table>
       <tr><th>Kolom</th><th>Aturan</th><th>Ekstraksi LLM</th><th class="num">Aturan</th><th class="num">LLM</th></tr>
-      <tr><td>complaint</td><td colspan="2"><div class="vs"><div class="track"><div class="fill rules" style="width:21.6%"></div></div><div class="track"><div class="fill llm" style="width:83.2%"></div></div></div></td><td class="num">0.216</td><td class="num"><b>0.832</b></td></tr>
-      <tr><td>finding</td><td colspan="2"><div class="vs"><div class="track"><div class="fill rules" style="width:37.5%"></div></div><div class="track"><div class="fill llm" style="width:71%"></div></div></div></td><td class="num">0.375</td><td class="num"><b>0.710</b></td></tr>
-      <tr><td>diagnosis</td><td colspan="2"><div class="vs"><div class="track"><div class="fill rules" style="width:85.7%"></div></div><div class="track"><div class="fill llm" style="width:95.2%"></div></div></div></td><td class="num">0.857</td><td class="num"><b>0.952</b></td></tr>
-      <tr><td>action</td><td colspan="2"><div class="vs"><div class="track"><div class="fill rules" style="width:35%"></div></div><div class="track"><div class="fill llm" style="width:80.9%"></div></div></div></td><td class="num">0.350</td><td class="num"><b>0.809</b></td></tr>
-      <tr><td>urgency</td><td colspan="2"><div class="vs"><div class="track"><div class="fill rules" style="width:100%"></div></div><div class="track"><div class="fill llm" style="width:100%"></div></div></div></td><td class="num"><b>1.000</b></td><td class="num"><b>1.000</b></td></tr>
-      <tr><td><b>overall</b></td><td colspan="2"><div class="vs"><div class="track"><div class="fill rules" style="width:54.6%"></div></div><div class="track"><div class="fill llm" style="width:83.2%"></div></div></div></td><td class="num"><b>0.546</b></td><td class="num"><b>0.832</b></td></tr>
+<tr><td>keluhan</td><td colspan="2"><div class="vs"><div class="track"><div class="fill rules" style="width:38.6%"></div></div><div class="track"><div class="fill llm" style="width:94.7%"></div></div></div></td><td class="num">0.386</td><td class="num"><b>0.947</b></td></tr>
+      <tr><td>temuan</td><td colspan="2"><div class="vs"><div class="track"><div class="fill rules" style="width:46.7%"></div></div><div class="track"><div class="fill llm" style="width:95.3%"></div></div></div></td><td class="num">0.467</td><td class="num"><b>0.953</b></td></tr>
+      <tr><td>diagnosis</td><td colspan="2"><div class="vs"><div class="track"><div class="fill rules" style="width:81.4%"></div></div><div class="track"><div class="fill llm" style="width:100.0%"></div></div></div></td><td class="num">0.814</td><td class="num"><b>1.000</b></td></tr>
+      <tr><td>tindakan</td><td colspan="2"><div class="vs"><div class="track"><div class="fill rules" style="width:31.9%"></div></div><div class="track"><div class="fill llm" style="width:93.3%"></div></div></div></td><td class="num">0.319</td><td class="num"><b>0.933</b></td></tr>
+      <tr><td>kontrol</td><td colspan="2"><div class="vs"><div class="track"><div class="fill rules" style="width:53.8%"></div></div><div class="track"><div class="fill llm" style="width:85.4%"></div></div></div></td><td class="num">0.538</td><td class="num"><b>0.854</b></td></tr>
+      <tr><td>urgensi</td><td colspan="2"><div class="vs"><div class="track"><div class="fill rules" style="width:100.0%"></div></div><div class="track"><div class="fill llm" style="width:100.0%"></div></div></div></td><td class="num">1.000</td><td class="num"><b>1.000</b></td></tr>
+      <tr><td><b>keseluruhan</b></td><td colspan="2"><div class="vs"><div class="track"><div class="fill rules" style="width:63.7%"></div></div><div class="track"><div class="fill llm" style="width:95.5%"></div></div></div></td><td class="num"><b>0.637</b></td><td class="num"><b>0.955</b></td></tr>
     </table>
     <div class="row">
       <button onclick="runEval()" id="evalBtn">Jalankan eval live, 50 kasus terstruktur</button>
