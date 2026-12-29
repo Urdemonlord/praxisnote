@@ -171,18 +171,27 @@ def extract_llm(text):
         "Reply with JSON only, keys: complaint, finding, diagnosis, action, "
         "followup. Use null for anything not stated. Never invent. "
         "Keep the transcript language.\n\n" + text)
-    req = urllib.request.Request(
-        base.rstrip("/") + "/chat/completions",
-        data=json.dumps({
-            "model": model, "temperature": 0,
-            "response_format": {"type": "json_object"},
-            "messages": [{"role": "user", "content": prompt}],
-        }).encode(),
-        headers={"Authorization": f"Bearer {api_key}",
-                 "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.load(resp)
-    parsed = json.loads(data["choices"][0]["message"]["content"])
+    def call(with_json_format):
+        body = {"model": model, "temperature": 0,
+                "messages": [{"role": "user", "content": prompt}]}
+        if with_json_format:
+            body["response_format"] = {"type": "json_object"}
+        req = urllib.request.Request(
+            base.rstrip("/") + "/chat/completions",
+            data=json.dumps(body).encode(),
+            headers={"Authorization": f"Bearer {api_key}",
+                     "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            return json.load(resp)
+
+    try:
+        data = call(True)
+    except urllib.error.HTTPError:
+        data = call(False)  # some providers reject response_format
+    content = data["choices"][0]["message"]["content"].strip()
+    if content.startswith("```"):
+        content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content)
+    parsed = json.loads(content)
     usage = data.get("usage", {})
     out = {}
     for name in ["complaint", "finding", "diagnosis", "action", "followup"]:
@@ -192,7 +201,14 @@ def extract_llm(text):
                      "source_quote": None}
     billing = None
     if out["diagnosis"]["value"]:
-        billing = DIAGNOSIS_TO_BILLING.get(out["diagnosis"]["value"].lower())
+        # canonicalise free LLM phrasing before lookup: exact, then containment
+        diag = out["diagnosis"]["value"].lower()
+        billing = DIAGNOSIS_TO_BILLING.get(diag)
+        if not billing:
+            for name, code in DIAGNOSIS_TO_BILLING.items():
+                if name in diag or diag in name:
+                    billing = code
+                    break
     out["billing_code"] = {"value": billing,
                            "confidence": 0.75 if billing else 0.2,
                            "source_quote": None}
