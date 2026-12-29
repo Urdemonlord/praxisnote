@@ -172,7 +172,7 @@ def extract_llm(text):
         "followup. Use null for anything not stated. Never invent. "
         "Keep the transcript language.\n\n" + text)
     def call(with_json_format):
-        body = {"model": model, "temperature": 0,
+        body = {"model": model, "temperature": 0, "stream": False,
                 "messages": [{"role": "user", "content": prompt}]}
         if with_json_format:
             body["response_format"] = {"type": "json_object"}
@@ -182,7 +182,20 @@ def extract_llm(text):
             headers={"Authorization": f"Bearer {api_key}",
                      "Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=45) as resp:
-            return json.load(resp)
+            raw = resp.read().decode()
+        if raw.lstrip().startswith("data:"):  # provider streamed anyway
+            chunks, usage = [], {}
+            for line in raw.splitlines():
+                if not line.startswith("data:") or "[DONE]" in line:
+                    continue
+                event = json.loads(line[5:])
+                delta = event["choices"][0].get("delta", {})
+                if delta.get("content"):
+                    chunks.append(delta["content"])
+                usage = event.get("usage") or usage
+            return {"choices": [{"message": {"content": "".join(chunks)}}],
+                    "usage": usage}
+        return json.loads(raw)
 
     try:
         data = call(True)
