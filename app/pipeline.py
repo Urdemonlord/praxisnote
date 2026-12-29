@@ -180,7 +180,8 @@ def extract_llm(text):
             base.rstrip("/") + "/chat/completions",
             data=json.dumps(body).encode(),
             headers={"Authorization": f"Bearer {api_key}",
-                     "Content-Type": "application/json"})
+                     "Content-Type": "application/json",
+                     "User-Agent": "PraxisNote/0.1 (+https://praxisnote.meowlabs.id)"})
         with urllib.request.urlopen(req, timeout=45) as resp:
             raw = resp.read().decode()
         if raw.lstrip().startswith("data:"):  # provider streamed anyway
@@ -202,9 +203,10 @@ def extract_llm(text):
     except urllib.error.HTTPError:
         data = call(False)  # some providers reject response_format
     content = data["choices"][0]["message"]["content"].strip()
-    if content.startswith("```"):
-        content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content)
-    parsed = json.loads(content)
+    match = re.search(r"\{.*\}", content, re.DOTALL)
+    if not match:
+        raise ValueError("provider returned no JSON object")
+    parsed = json.loads(match.group(0))
     usage = data.get("usage", {})
     out = {}
     for name in ["complaint", "finding", "diagnosis", "action", "followup"]:
