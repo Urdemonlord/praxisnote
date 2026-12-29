@@ -11,8 +11,8 @@
   "billing_code": 1.0
  },
  "overall_field_accuracy": 1.0,
- "latency_ms_p50": 0.7,
- "latency_ms_max": 28.23,
+ "latency_ms_p50": 0.74,
+ "latency_ms_max": 4.82,
  "sample_failures": [],
  "limit": "synthetic templates, proves pipeline mechanics, not clinical validity or real-world accuracy"
 }
