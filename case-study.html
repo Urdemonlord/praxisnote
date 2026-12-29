@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From patient intake to an approved clinical note: Arya Afendi</title>
+<style>
+  :root{--red:#7a1f1f;--ivory:#faf6ee;--gold:#c19a3d;--ink:#221a14;--muted:#6d6154;--line:#e3d9c8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ivory);color:var(--ink);
+       font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+  main{max-width:820px;margin:0 auto;padding:48px 24px 72px}
+  .kicker{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.14em;
+          text-transform:uppercase;color:var(--gold);font-weight:700}
+  h1{font-size:38px;line-height:1.15;margin:10px 0 14px;color:var(--red);
+     letter-spacing:-.01em}
+  .lede{font-size:18px;color:var(--muted)}
+  h2{font-size:22px;color:var(--red);margin:40px 0 10px}
+  p{font-size:16.5px}
+  .flow{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#fff;
+        border:1px solid var(--line);border-left:4px solid var(--gold);
+        border-radius:8px;padding:16px;white-space:pre-wrap;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;background:#fff;
+        border:1px solid var(--line);border-radius:8px;overflow:hidden;
+        font-family:system-ui,sans-serif;font-size:14.5px}
+  th,td{padding:9px 12px;text-align:left;border-top:1px solid var(--line)}
+  th{background:#f3ecdc;border-top:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .win{color:var(--red);font-weight:700}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.cards{grid-template-columns:1fr}h1{font-size:30px}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:17px;color:var(--red)}
+  .card p{font-size:14.5px;margin:0}
+  ul{padding-left:20px} li{margin:6px 0;font-size:16px}
+  .limits{background:#fff;border:1px dashed var(--gold);border-radius:10px;padding:16px}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;
+         color:var(--muted);font-size:14px;font-family:system-ui,sans-serif}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Case study · Clinical AI · Arya Afendi</div>
+  <h1>From patient intake to an approved clinical note, with a human in control at every step</h1>
+  <p class="lede">AI Engineer, Semarang, Indonesia. I build AI systems for real
+  workflows and measure whether they work. Two systems, one clinical workflow,
+  built a year apart.</p>
+
+  <h2>The problem</h2>
+  <p>Medical practices lose hours to two kinds of text work. Patients describe
+  symptoms in free text and someone must judge urgency fast and safely. Doctors
+  dictate consultations and someone must turn dictation into a structured,
+  billable note. Both are places where AI helps, and where AI must not act
+  alone: a missed red flag harms a patient, an invented diagnosis harms
+  everyone.</p>
+
+  <h2>Two halves, one flow</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>TRIAGE.AI, patient side, 2025</h3>
+      <p>Symptom checker and smart triage for Indonesian telehealth. TF-IDF plus
+      logistic regression, a 36-flag red-flag engine, green yellow red urgency,
+      doctor dashboard for reviewing AI output. Next.js and FastAPI.</p>
+    </div>
+    <div class="card">
+      <h3>PraxisNote, doctor side, 2026</h3>
+      <p>AI scribe for the consultation. Dictation becomes a structured draft
+      with confidence and source quotes per field. Nothing auto-saves. The
+      doctor approves, edits, or rejects, and every decision is audit-logged.</p>
+    </div>
+  </div>
+  <p></p>
+  <div class="flow">symptom free text -> triage model + red flags -> doctor review
+consultation dictation -> guardrails -> urgency router -> LLM extraction
+                       -> draft note -> doctor approval -> audit log</div>
+  <p>The two systems are not yet merged in code. The combined flow is the
+  design: intake triage feeds the consultation, the consultation feeds the
+  approved note, a human decides at both gates.</p>
+
+  <h2>The decision, measured</h2>
+  <p>Small specialised models first, LLM only where the input is messy, human
+  approval before anything is saved. On 30 messy dictation cases with no
+  structure markers, filler, and shuffled order:</p>
+  <table>
+    <tr><th>Field</th><th class="num">Rules + keywords</th><th class="num">LLM extraction</th></tr>
+    <tr><td>complaint</td><td class="num">0.216</td><td class="num win">0.832</td></tr>
+    <tr><td>finding</td><td class="num">0.375</td><td class="num win">0.710</td></tr>
+    <tr><td>diagnosis</td><td class="num">0.857</td><td class="num win">0.952</td></tr>
+    <tr><td>action</td><td class="num">0.350</td><td class="num win">0.809</td></tr>
+    <tr><td>followup</td><td class="num">0.227</td><td class="num win">0.790</td></tr>
+    <tr><td>urgency</td><td class="num win">1.000</td><td class="num win">1.000</td></tr>
+    <tr><td><strong>overall</strong></td><td class="num"><strong>0.546</strong></td>
+        <td class="num win"><strong>0.832</strong></td></tr>
+  </table>
+  <p>Token F1 for text fields, exact for urgency. The LLM earns its cost on
+  messy language. The small CPU triage model matches the LLM on urgency at
+  1.25 ms, so urgency never waits for an LLM call. The same pattern held on
+  Indonesian sentiment: TF-IDF at 88.81% on a locked test set, fine-tuned
+  IndoBERT at 93.57%, calibration and coverage reported for both.</p>
+
+  <h2>Guardrails, because it is clinical</h2>
+  <ul>
+    <li>Prompt-injection guard in front, blocked input routes to a human.</li>
+    <li>PII redaction before text reaches any LLM provider.</li>
+    <li>Provider failure falls back to deterministic rules and says so.</li>
+    <li>Missing fields stay empty with low confidence. No invented facts.</li>
+    <li>Every draft, approval, edit, and rejection is audit-logged.</li>
+  </ul>
+
+  <h2>Honest limits</h2>
+  <div class="limits">
+    <p>Evaluation data is synthetic, gold known by construction. The numbers
+    prove pipeline mechanics and relative model behaviour, not clinical
+    validity. Billing codes are fictional placeholders. PraxisNote is a local
+    MVP, TRIAGE.AI a private repository. Neither is a certified medical
+    product, and neither claims to be. Real deployment needs real data,
+    clinical review, and regulatory work.</p>
+  </div>
+
+  <h2>Next, in order</h2>
+  <ul>
+    <li>Merge both halves into one flow with a shared patient case.</li>
+    <li>Canonicalise diagnosis before billing lookup, a measured 0.733
+    versus 0.800 gap.</li>
+    <li>Larger clinician-reviewed eval set, locked before tuning.</li>
+    <li>React frontend and PostgreSQL, matching production practice stacks.</li>
+  </ul>
+
+  <footer>Arya Afendi · Meow Labs, Semarang · Stack: Python, FastAPI,
+  scikit-learn, TypeScript, Next.js, React, PostgreSQL, Docker</footer>
+</main>
+</body>
+</html>

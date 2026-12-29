@@ -1,0 +1,422 @@
+[
+ {
+  "id": "messy-001",
+  "lang": "de",
+  "transcript": "also Frau äh Patientin seit Montag Fieber, Glieder tun weh, 38,6 gemessen, Rachen rot. klingt nach grippalem Infekt. soll sich schonen, viel trinken. in ner Woche nochmal schauen",
+  "gold": {
+   "complaint": "Fieber und Gliederschmerzen seit Montag",
+   "finding": "38,6 Grad, Rachen gerötet",
+   "diagnosis": "grippaler Infekt",
+   "action": "Ruhe und viel Flüssigkeit",
+   "followup": "Kontrolle in einer Woche",
+   "urgency": "routine",
+   "billing_code": "SYN-101"
+  }
+ },
+ {
+  "id": "messy-002",
+  "lang": "en",
+  "transcript": "back pain lower back about a week now, worse sitting. movement limited but neuro fine, no leg weakness. muscular most likely. physio and heat, come back if it gets worse",
+  "gold": {
+   "complaint": "lower back pain for one week",
+   "finding": "limited mobility, no neurological deficits",
+   "diagnosis": "muscular low back pain",
+   "action": "physiotherapy and heat",
+   "followup": "return if worse",
+   "urgency": "routine",
+   "billing_code": "SYN-102"
+  }
+ },
+ {
+  "id": "messy-003",
+  "lang": "de",
+  "transcript": "Brustschmerz seit ner Stunde, strahlt in linken Arm, kaltschweißig. RR 160/100. V.a. ACS. Notarzt ist gerufen, EKG läuft. geht stationär, keine Diskussion",
+  "gold": {
+   "complaint": "Brustschmerzen seit einer Stunde mit Ausstrahlung in den Arm",
+   "finding": "kaltschweißig, Blutdruck 160 zu 100",
+   "diagnosis": "akutes Koronarsyndrom Verdacht",
+   "action": "Notarzt gerufen, EKG geschrieben",
+   "followup": "stationäre Aufnahme",
+   "urgency": "emergency",
+   "billing_code": "SYN-111"
+  }
+ },
+ {
+  "id": "messy-004",
+  "lang": "en",
+  "transcript": "cough ten days, productive, sounds rough. crackles right base. probably bronchitis, maybe worse. chest xray ordered, results in three days, sooner if breathless",
+  "gold": {
+   "complaint": "severe cough for ten days with sputum",
+   "finding": "crackles at right base",
+   "diagnosis": "suspected bronchitis",
+   "action": "chest x-ray ordered",
+   "followup": "results review in three days",
+   "urgency": "urgent",
+   "billing_code": "SYN-106"
+  }
+ },
+ {
+  "id": "messy-005",
+  "lang": "de",
+  "transcript": "Blutdruckkontrolle, daheim öfter über 150 systolisch. heute 148/92. Hypertonie soweit eingestellt. Medikation so lassen. Langzeitmessung in drei Monaten einplanen",
+  "gold": {
+   "complaint": "Blutdruck zu Hause oft über 150",
+   "finding": "Blutdruck 148 zu 92",
+   "diagnosis": "arterielle Hypertonie",
+   "action": "Medikation unverändert",
+   "followup": "Langzeitmessung in drei Monaten",
+   "urgency": "routine",
+   "billing_code": "SYN-103"
+  }
+ },
+ {
+  "id": "messy-006",
+  "lang": "en",
+  "transcript": "diabetes review, mornings running high. hba1c came back 7.4. type 2, diet counselling offered, she seemed keen. labs again in six weeks",
+  "gold": {
+   "complaint": "diabetes, morning glucose elevated",
+   "finding": "HbA1c 7.4 percent",
+   "diagnosis": "type 2 diabetes",
+   "action": "dietary counselling offered",
+   "followup": "lab check in six weeks",
+   "urgency": "routine",
+   "billing_code": "SYN-104"
+  }
+ },
+ {
+  "id": "messy-007",
+  "lang": "de",
+  "transcript": "rechtes Knie tut weh beim Treppensteigen, schon länger. leichter Erguss, stabil ist es. beginnende Gonarthrose passt. Übungen gezeigt, in vier Wochen Kontrolle",
+  "gold": {
+   "complaint": "Knieschmerzen rechts beim Treppensteigen",
+   "finding": "leichter Erguss, Stabilität erhalten",
+   "diagnosis": "beginnende Gonarthrose",
+   "action": "Kräftigungsübungen gezeigt",
+   "followup": "Kontrolle in vier Wochen",
+   "urgency": "routine",
+   "billing_code": "SYN-105"
+  }
+ },
+ {
+  "id": "messy-008",
+  "lang": "en",
+  "transcript": "bad headache since yesterday, photophobia a bit. neuro exam normal, neck supple, no fever. migraine most likely. diary for now, review two weeks",
+  "gold": {
+   "complaint": "severe headache since yesterday",
+   "finding": "neurologically normal, neck supple",
+   "diagnosis": "suspected migraine",
+   "action": "headache diary",
+   "followup": "review in two weeks",
+   "urgency": "urgent",
+   "billing_code": "SYN-108"
+  }
+ },
+ {
+  "id": "messy-009",
+  "lang": "de",
+  "transcript": "Ausschlag an beiden Armen, juckt stark. Papeln, gerötet, keine Superinfektion. allergisches Kontaktekzem denke ich. Kortisonsalbe aufgeschrieben, in zehn Tagen zeigen",
+  "gold": {
+   "complaint": "juckender Hautausschlag an beiden Armen",
+   "finding": "erythematöse Papeln, keine Superinfektion",
+   "diagnosis": "allergisches Kontaktekzem",
+   "action": "kortisonhaltige Salbe",
+   "followup": "Kontrolle in zehn Tagen",
+   "urgency": "routine",
+   "billing_code": "SYN-109"
+  }
+ },
+ {
+  "id": "messy-010",
+  "lang": "en",
+  "transcript": "not sleeping for a month, wakes at 3am. no snoring, no meds causing it. primary insomnia picture. sleep hygiene talked through, check again in a month",
+  "gold": {
+   "complaint": "insomnia for one month",
+   "finding": "no organic cause identified",
+   "diagnosis": "primary insomnia",
+   "action": "sleep hygiene discussed",
+   "followup": "follow-up in one month",
+   "urgency": "routine",
+   "billing_code": "SYN-110"
+  }
+ },
+ {
+  "id": "messy-011",
+  "lang": "de",
+  "transcript": "Magen drückt nach dem Essen, seit zwei Wochen. Bauch weich, epigastrisch druckschmerzhaft. Gastritis Verdacht. Säureblocker zwei Wochen, dann Rückmeldung",
+  "gold": {
+   "complaint": "Magenschmerzen nach dem Essen",
+   "finding": "Abdomen weich, Druckschmerz epigastrisch",
+   "diagnosis": "Gastritis Verdacht",
+   "action": "Säureblocker zwei Wochen",
+   "followup": "Kontrolle bei anhaltenden Beschwerden",
+   "urgency": "routine",
+   "billing_code": "SYN-107"
+  }
+ },
+ {
+  "id": "messy-012",
+  "lang": "de",
+  "transcript": "Kind, hohes Fieber zwei Tage, weint viel. rechtes Trommelfell rot. Otitis media rechts. Fiebersaft nach Gewicht dosiert. in zwei Tagen wieder vorstellen, früher wenn schlechter",
+  "gold": {
+   "complaint": "Kind mit hohem Fieber seit zwei Tagen",
+   "finding": "Trommelfell rechts gerötet",
+   "diagnosis": "Otitis media rechts",
+   "action": "fiebersenkendes Mittel dosiert",
+   "followup": "Kontrolle in zwei Tagen",
+   "urgency": "urgent",
+   "billing_code": "SYN-112"
+  }
+ },
+ {
+  "id": "messy-013",
+  "lang": "de",
+  "transcript": "in ner Woche nochmal schauen. klingt nach grippalem Infekt. also Frau äh Patientin seit Montag Fieber, ähm Glieder tun weh, 38,6 gemessen, Rachen rot. soll sich schonen, viel trinken",
+  "gold": {
+   "complaint": "Fieber und Gliederschmerzen seit Montag",
+   "finding": "38,6 Grad, Rachen gerötet",
+   "diagnosis": "grippaler Infekt",
+   "action": "Ruhe und viel Flüssigkeit",
+   "followup": "Kontrolle in einer Woche",
+   "urgency": "routine",
+   "billing_code": "SYN-101"
+  }
+ },
+ {
+  "id": "messy-014",
+  "lang": "en",
+  "transcript": "movement limited but neuro fine, yeah no leg weakness. physio and heat, come back if it gets worse. muscular most likely. back pain lower back about a week now, worse sitting",
+  "gold": {
+   "complaint": "lower back pain for one week",
+   "finding": "limited mobility, no neurological deficits",
+   "diagnosis": "muscular low back pain",
+   "action": "physiotherapy and heat",
+   "followup": "return if worse",
+   "urgency": "routine",
+   "billing_code": "SYN-102"
+  }
+ },
+ {
+  "id": "messy-015",
+  "lang": "de",
+  "transcript": "ACS. V.a. geht stationär, halt keine Diskussion. RR 160/100. Brustschmerz seit ner Stunde, strahlt in linken Arm, kaltschweißig. Notarzt ist gerufen, EKG läuft",
+  "gold": {
+   "complaint": "Brustschmerzen seit einer Stunde mit Ausstrahlung in den Arm",
+   "finding": "kaltschweißig, Blutdruck 160 zu 100",
+   "diagnosis": "akutes Koronarsyndrom Verdacht",
+   "action": "Notarzt gerufen, EKG geschrieben",
+   "followup": "stationäre Aufnahme",
+   "urgency": "emergency",
+   "billing_code": "SYN-111"
+  }
+ },
+ {
+  "id": "messy-016",
+  "lang": "en",
+  "transcript": "crackles right base. probably bronchitis, um maybe worse. cough ten days, productive, sounds rough. chest xray ordered, results in three days, sooner if breathless",
+  "gold": {
+   "complaint": "severe cough for ten days with sputum",
+   "finding": "crackles at right base",
+   "diagnosis": "suspected bronchitis",
+   "action": "chest x-ray ordered",
+   "followup": "results review in three days",
+   "urgency": "urgent",
+   "billing_code": "SYN-106"
+  }
+ },
+ {
+  "id": "messy-017",
+  "lang": "de",
+  "transcript": "heute 148/92. Hypertonie soweit eingestellt. Blutdruckkontrolle, also daheim öfter über 150 systolisch. Medikation so lassen. Langzeitmessung in drei Monaten einplanen",
+  "gold": {
+   "complaint": "Blutdruck zu Hause oft über 150",
+   "finding": "Blutdruck 148 zu 92",
+   "diagnosis": "arterielle Hypertonie",
+   "action": "Medikation unverändert",
+   "followup": "Langzeitmessung in drei Monaten",
+   "urgency": "routine",
+   "billing_code": "SYN-103"
+  }
+ },
+ {
+  "id": "messy-018",
+  "lang": "en",
+  "transcript": "labs again in six weeks. hba1c came back 7.4. type 2, um diet counselling offered, she seemed keen. diabetes review, mornings running high",
+  "gold": {
+   "complaint": "diabetes, morning glucose elevated",
+   "finding": "HbA1c 7.4 percent",
+   "diagnosis": "type 2 diabetes",
+   "action": "dietary counselling offered",
+   "followup": "lab check in six weeks",
+   "urgency": "routine",
+   "billing_code": "SYN-104"
+  }
+ },
+ {
+  "id": "messy-019",
+  "lang": "de",
+  "transcript": "Übungen gezeigt, ja in vier Wochen Kontrolle. beginnende Gonarthrose passt. rechtes Knie tut weh beim Treppensteigen, schon länger. leichter Erguss, stabil ist es",
+  "gold": {
+   "complaint": "Knieschmerzen rechts beim Treppensteigen",
+   "finding": "leichter Erguss, Stabilität erhalten",
+   "diagnosis": "beginnende Gonarthrose",
+   "action": "Kräftigungsübungen gezeigt",
+   "followup": "Kontrolle in vier Wochen",
+   "urgency": "routine",
+   "billing_code": "SYN-105"
+  }
+ },
+ {
+  "id": "messy-020",
+  "lang": "en",
+  "transcript": "neuro exam normal, yeah neck supple, no fever. migraine most likely. bad headache since yesterday, photophobia a bit. diary for now, review two weeks",
+  "gold": {
+   "complaint": "severe headache since yesterday",
+   "finding": "neurologically normal, neck supple",
+   "diagnosis": "suspected migraine",
+   "action": "headache diary",
+   "followup": "review in two weeks",
+   "urgency": "urgent",
+   "billing_code": "SYN-108"
+  }
+ },
+ {
+  "id": "messy-021",
+  "lang": "de",
+  "transcript": "Kortisonsalbe aufgeschrieben, ja in zehn Tagen zeigen. allergisches Kontaktekzem denke ich. Ausschlag an beiden Armen, juckt stark. Papeln, gerötet, keine Superinfektion",
+  "gold": {
+   "complaint": "juckender Hautausschlag an beiden Armen",
+   "finding": "erythematöse Papeln, keine Superinfektion",
+   "diagnosis": "allergisches Kontaktekzem",
+   "action": "kortisonhaltige Salbe",
+   "followup": "Kontrolle in zehn Tagen",
+   "urgency": "routine",
+   "billing_code": "SYN-109"
+  }
+ },
+ {
+  "id": "messy-022",
+  "lang": "en",
+  "transcript": "no snoring, um no meds causing it. sleep hygiene talked through, check again in a month. primary insomnia picture. not sleeping for a month, wakes at 3am",
+  "gold": {
+   "complaint": "insomnia for one month",
+   "finding": "no organic cause identified",
+   "diagnosis": "primary insomnia",
+   "action": "sleep hygiene discussed",
+   "followup": "follow-up in one month",
+   "urgency": "routine",
+   "billing_code": "SYN-110"
+  }
+ },
+ {
+  "id": "messy-023",
+  "lang": "de",
+  "transcript": "Magen drückt nach dem Essen, ja seit zwei Wochen. Gastritis Verdacht. Säureblocker zwei Wochen, dann Rückmeldung. Bauch weich, epigastrisch druckschmerzhaft",
+  "gold": {
+   "complaint": "Magenschmerzen nach dem Essen",
+   "finding": "Abdomen weich, Druckschmerz epigastrisch",
+   "diagnosis": "Gastritis Verdacht",
+   "action": "Säureblocker zwei Wochen",
+   "followup": "Kontrolle bei anhaltenden Beschwerden",
+   "urgency": "routine",
+   "billing_code": "SYN-107"
+  }
+ },
+ {
+  "id": "messy-024",
+  "lang": "de",
+  "transcript": "Kind, also hohes Fieber zwei Tage, weint viel. Otitis media rechts. rechtes Trommelfell rot. in zwei Tagen wieder vorstellen, früher wenn schlechter. Fiebersaft nach Gewicht dosiert",
+  "gold": {
+   "complaint": "Kind mit hohem Fieber seit zwei Tagen",
+   "finding": "Trommelfell rechts gerötet",
+   "diagnosis": "Otitis media rechts",
+   "action": "fiebersenkendes Mittel dosiert",
+   "followup": "Kontrolle in zwei Tagen",
+   "urgency": "urgent",
+   "billing_code": "SYN-112"
+  }
+ },
+ {
+  "id": "messy-025",
+  "lang": "de",
+  "transcript": "in ner Woche nochmal schauen. also Frau äh Patientin seit Montag Fieber, ähm Glieder tun weh, 38,6 gemessen, Rachen rot. soll sich schonen, viel trinken. klingt nach grippalem Infekt",
+  "gold": {
+   "complaint": "Fieber und Gliederschmerzen seit Montag",
+   "finding": "38,6 Grad, Rachen gerötet",
+   "diagnosis": "grippaler Infekt",
+   "action": "Ruhe und viel Flüssigkeit",
+   "followup": "Kontrolle in einer Woche",
+   "urgency": "routine",
+   "billing_code": "SYN-101"
+  }
+ },
+ {
+  "id": "messy-026",
+  "lang": "en",
+  "transcript": "back pain lower back about a week now, yeah worse sitting. movement limited but neuro fine, no leg weakness. physio and heat, come back if it gets worse. muscular most likely",
+  "gold": {
+   "complaint": "lower back pain for one week",
+   "finding": "limited mobility, no neurological deficits",
+   "diagnosis": "muscular low back pain",
+   "action": "physiotherapy and heat",
+   "followup": "return if worse",
+   "urgency": "routine",
+   "billing_code": "SYN-102"
+  }
+ },
+ {
+  "id": "messy-027",
+  "lang": "de",
+  "transcript": "RR 160/100. Brustschmerz seit ner Stunde, ähm strahlt in linken Arm, kaltschweißig. Notarzt ist gerufen, EKG läuft. V.a. ACS. geht stationär, keine Diskussion",
+  "gold": {
+   "complaint": "Brustschmerzen seit einer Stunde mit Ausstrahlung in den Arm",
+   "finding": "kaltschweißig, Blutdruck 160 zu 100",
+   "diagnosis": "akutes Koronarsyndrom Verdacht",
+   "action": "Notarzt gerufen, EKG geschrieben",
+   "followup": "stationäre Aufnahme",
+   "urgency": "emergency",
+   "billing_code": "SYN-111"
+  }
+ },
+ {
+  "id": "messy-028",
+  "lang": "en",
+  "transcript": "probably bronchitis, so maybe worse. crackles right base. cough ten days, productive, sounds rough. chest xray ordered, results in three days, sooner if breathless",
+  "gold": {
+   "complaint": "severe cough for ten days with sputum",
+   "finding": "crackles at right base",
+   "diagnosis": "suspected bronchitis",
+   "action": "chest x-ray ordered",
+   "followup": "results review in three days",
+   "urgency": "urgent",
+   "billing_code": "SYN-106"
+  }
+ },
+ {
+  "id": "messy-029",
+  "lang": "de",
+  "transcript": "heute 148/92. Hypertonie soweit eingestellt. Blutdruckkontrolle, ja daheim öfter über 150 systolisch. Langzeitmessung in drei Monaten einplanen. Medikation so lassen",
+  "gold": {
+   "complaint": "Blutdruck zu Hause oft über 150",
+   "finding": "Blutdruck 148 zu 92",
+   "diagnosis": "arterielle Hypertonie",
+   "action": "Medikation unverändert",
+   "followup": "Langzeitmessung in drei Monaten",
+   "urgency": "routine",
+   "billing_code": "SYN-103"
+  }
+ },
+ {
+  "id": "messy-030",
+  "lang": "en",
+  "transcript": "diabetes review, like mornings running high. hba1c came back 7.4. labs again in six weeks. type 2, diet counselling offered, she seemed keen",
+  "gold": {
+   "complaint": "diabetes, morning glucose elevated",
+   "finding": "HbA1c 7.4 percent",
+   "diagnosis": "type 2 diabetes",
+   "action": "dietary counselling offered",
+   "followup": "lab check in six weeks",
+   "urgency": "routine",
+   "billing_code": "SYN-104"
+  }
+ }
+]

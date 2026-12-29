@@ -1,0 +1,27 @@
+{
+ "cases": 30,
+ "scoring": "token F1 for text fields, exact for urgency and billing",
+ "rules_keywords": {
+  "complaint": 0.216,
+  "finding": 0.3751,
+  "diagnosis": 0.8571,
+  "action": 0.3498,
+  "followup": 0.2267,
+  "urgency": 1.0,
+  "billing_code": 0.8,
+  "overall": 0.5464
+ },
+ "rules_latency_ms_p50": 1.25,
+ "llm": {
+  "complaint": 0.8318,
+  "finding": 0.71,
+  "diagnosis": 0.9524,
+  "action": 0.8086,
+  "followup": 0.7902,
+  "urgency": 1.0,
+  "billing_code": 0.7333,
+  "overall": 0.8323
+ },
+ "llm_source": "LLM extraction run, transcripts only, no gold shown to the extractor",
+ "limit": "synthetic dictation, 12 base scenarios cycled, proves relative degradation, not clinical accuracy"
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PraxisNote: AI scribe with human oversight</title>
+<style>
+  :root { --ink:#14201c; --muted:#5b6b65; --line:#d8e2dd; --accent:#0e6b4f;
+          --warn:#b45309; --bg:#f6f8f7; --card:#ffffff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+         background:var(--bg); color:var(--ink); }
+  header { padding:20px 24px 8px; max-width:1100px; margin:0 auto; }
+  h1 { margin:0; font-size:26px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); margin-top:4px; font-size:14px; }
+  main { max-width:1100px; margin:0 auto; padding:16px 24px 40px;
+         display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:800px){ main{grid-template-columns:1fr;} }
+  .card { background:var(--card); border:1px solid var(--line);
+          border-radius:12px; padding:16px; }
+  h2 { font-size:15px; margin:0 0 10px; text-transform:uppercase;
+       letter-spacing:.06em; color:var(--muted); }
+  textarea { width:100%; min-height:170px; border:1px solid var(--line);
+             border-radius:8px; padding:10px; font:inherit; resize:vertical; }
+  button { border:1px solid var(--line); background:#fff; border-radius:8px;
+           padding:8px 14px; font:inherit; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:hover { filter:brightness(.97); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .field { border-top:1px solid var(--line); padding:10px 0; }
+  .field:first-of-type { border-top:none; }
+  .field label { font-size:12px; text-transform:uppercase;
+                 letter-spacing:.06em; color:var(--muted); }
+  .field input { width:100%; border:none; font:inherit; padding:4px 0;
+                 background:transparent; }
+  .field input:focus { outline:1px solid var(--accent); border-radius:4px; }
+  .meta { font-size:12px; color:var(--muted); }
+  .bar { height:5px; background:var(--line); border-radius:3px; margin-top:4px; }
+  .bar i { display:block; height:100%; background:var(--accent); border-radius:3px; }
+  .bar.low i { background:var(--warn); }
+  .quote { font-size:12px; color:var(--muted); font-style:italic; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:20px;
+           font-size:12px; border:1px solid var(--line); }
+  .badge.emergency { background:#fde8e8; border-color:#f3b8b8; }
+  .badge.urgent { background:#fdf3e3; border-color:#ecd9ae; }
+  pre { white-space:pre-wrap; font-size:12.5px; background:var(--bg);
+        border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .wide { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PraxisNote</h1>
+  <div class="sub">AI scribe for medical practices. Draft first, human approves,
+  every decision audited. Synthetic data only in this demo.</div>
+</header>
+<main>
+  <section class="card">
+    <h2>Consultation transcript</h2>
+    <textarea id="transcript" placeholder="Paste a consultation transcript, German or English"></textarea>
+    <div class="row">
+      <button class="primary" onclick="createDraft()">Create draft</button>
+      <button onclick="loadSample()">Load sample case</button>
+    </div>
+    <div class="row" id="runmeta"></div>
+  </section>
+
+  <section class="card">
+    <h2>Structured draft, pending human approval</h2>
+    <div id="draft"><p class="meta">No draft yet. Nothing is saved without approval.</p></div>
+    <div class="row" id="actions" style="display:none">
+      <button class="primary" onclick="decide('approve')">Approve</button>
+      <button onclick="decide('edit')">Save edits and approve</button>
+      <button onclick="decide('reject')">Reject</button>
+    </div>
+    <p class="meta" id="decision"></p>
+  </section>
+
+  <section class="card">
+    <h2>Evaluation, locked synthetic set</h2>
+    <div class="row"><button onclick="runEval()">Run eval, 50 cases</button></div>
+    <pre id="evalout">Not run yet.</pre>
+  </section>
+
+  <section class="card">
+    <h2>Audit log</h2>
+    <div class="row"><button onclick="loadAudit()">Refresh</button></div>
+    <pre id="audit">-</pre>
+  </section>
+</main>
+<script>
+let draftId = null, samples = [], sampleIdx = 0;
+const FIELDS = ["complaint","finding","diagnosis","action","followup","urgency","billing_code"];
+
+async function loadSample(){
+  if(!samples.length) samples = await (await fetch("/api/samples")).json();
+  const s = samples[sampleIdx++ % samples.length];
+  document.getElementById("transcript").value = s.transcript;
+}
+async function createDraft(){
+  const transcript = document.getElementById("transcript").value;
+  const res = await fetch("/api/drafts",{method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({transcript})});
+  const data = await res.json();
+  if(!res.ok){ alert(data.detail || "error"); return; }
+  draftId = data.id;
+  document.getElementById("decision").textContent = "";
+  if(data.blocked){
+    document.getElementById("draft").innerHTML =
+      "<p>Blocked by injection guard. Routed to human review.</p>";
+    document.getElementById("actions").style.display = "none";
+    return;
+  }
+  document.getElementById("runmeta").innerHTML =
+    `<span class="badge">provider: ${data.provider}</span>
+     <span class="badge">${data.latency_ms} ms</span>
+     <span class="badge">PII redactions: ${data.pii_redactions}</span>
+     <span class="badge">injection score: ${data.injection_score}</span>` +
+    (data.fallback_reason ? `<span class="badge">${data.fallback_reason}</span>` : "");
+  document.getElementById("draft").innerHTML = FIELDS.map(name => {
+    const f = data.fields[name];
+    const pct = Math.round((f.confidence||0)*100);
+    const badge = name==="urgency" ? ` <span class="badge ${f.value}">${f.value}</span>` : "";
+    return `<div class="field"><label>${name}${badge}</label>
+      <input id="f-${name}" value="${(f.value||"").replace(/"/g,"&quot;")}">
+      <div class="bar ${pct<60?"low":""}"><i style="width:${pct}%"></i></div>
+      <div class="meta">confidence ${pct}%</div>
+      ${f.source_quote ? `<div class="quote">source: ${f.source_quote}</div>` : ""}
+    </div>`;
+  }).join("");
+  document.getElementById("actions").style.display = "flex";
+  loadAudit();
+}
+async function decide(kind){
+  const fields = {};
+  FIELDS.forEach(n => fields[n] = document.getElementById("f-"+n).value);
+  const res = await fetch(`/api/drafts/${draftId}/${kind}`,{method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({actor:"doctor", fields})});
+  const data = await res.json();
+  document.getElementById("decision").textContent =
+    res.ok ? `Decision recorded: ${data.status}` : (data.detail || "error");
+  document.getElementById("actions").style.display = "none";
+  loadAudit();
+}
+async function runEval(){
+  document.getElementById("evalout").textContent = "Running...";
+  const data = await (await fetch("/api/eval",{method:"POST"})).json();
+  document.getElementById("evalout").textContent = JSON.stringify(data,null,1);
+}
+async function loadAudit(){
+  const rows = await (await fetch("/api/audit?limit=12")).json();
+  document.getElementById("audit").textContent = rows.map(r =>
+    `${new Date(r.ts*1000).toLocaleTimeString()}  ${r.actor}  ${r.action}  draft ${r.draft_id}  ${r.detail}`
+  ).join("\n") || "-";
+}
+loadAudit();
+</script>
+</body>
+</html>

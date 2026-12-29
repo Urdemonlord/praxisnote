@@ -1,0 +1,752 @@
+[
+ {
+  "id": "case-001",
+  "lang": "de",
+  "condition": "influenza",
+  "transcript": "Patient berichtet: seit drei Tagen Fieber und Gliederschmerzen. Untersuchung: Temperatur 38,6 Grad, Rachen gerötet. Einschätzung: grippaler Infekt. Vorgehen: Ruhe und viel Flüssigkeit verordnet. Plan: Kontrolle in einer Woche.",
+  "gold": {
+   "complaint": "seit drei Tagen Fieber und Gliederschmerzen",
+   "finding": "Temperatur 38,6 Grad, Rachen gerötet",
+   "diagnosis": "grippaler Infekt",
+   "action": "Ruhe und viel Flüssigkeit verordnet",
+   "followup": "Kontrolle in einer Woche",
+   "urgency": "routine",
+   "billing_code": "SYN-101"
+  }
+ },
+ {
+  "id": "case-002",
+  "lang": "de",
+  "condition": "back_pain",
+  "transcript": "Patient berichtet: Rückenschmerzen im unteren Rücken seit einer Woche. Untersuchung: Beweglichkeit eingeschränkt, keine neurologischen Ausfälle. Einschätzung: muskuläre Lumbalgie. Vorgehen: Physiotherapie und Wärme empfohlen. Plan: Wiedervorstellung bei Verschlechterung.",
+  "gold": {
+   "complaint": "Rückenschmerzen im unteren Rücken seit einer Woche",
+   "finding": "Beweglichkeit eingeschränkt, keine neurologischen Ausfälle",
+   "diagnosis": "muskuläre Lumbalgie",
+   "action": "Physiotherapie und Wärme empfohlen",
+   "followup": "Wiedervorstellung bei Verschlechterung",
+   "urgency": "routine",
+   "billing_code": "SYN-102"
+  }
+ },
+ {
+  "id": "case-003",
+  "lang": "de",
+  "condition": "hypertension",
+  "transcript": "Anamnese: Kontrolle des Blutdrucks, zu Hause oft über 150. Untersuchung: Blutdruck heute 148 zu 92. Einschätzung: arterielle Hypertonie, eingestellt. Vorgehen: Medikation unverändert fortführen. Plan: Langzeitmessung in drei Monaten.",
+  "gold": {
+   "complaint": "Kontrolle des Blutdrucks, zu Hause oft über 150",
+   "finding": "Blutdruck heute 148 zu 92",
+   "diagnosis": "arterielle Hypertonie, eingestellt",
+   "action": "Medikation unverändert fortführen",
+   "followup": "Langzeitmessung in drei Monaten",
+   "urgency": "routine",
+   "billing_code": "SYN-103"
+  }
+ },
+ {
+  "id": "case-004",
+  "lang": "de",
+  "condition": "diabetes",
+  "transcript": "Vorstellung wegen Diabetes Kontrolle, Blutzucker morgens erhöht. Untersuchung: HbA1c 7,4 Prozent. Einschätzung: Diabetes mellitus Typ 2. Vorgehen: Ernährungsberatung angeboten. Plan: Laborkontrolle in sechs Wochen.",
+  "gold": {
+   "complaint": "Diabetes Kontrolle, Blutzucker morgens erhöht",
+   "finding": "HbA1c 7,4 Prozent",
+   "diagnosis": "Diabetes mellitus Typ 2",
+   "action": "Ernährungsberatung angeboten",
+   "followup": "Laborkontrolle in sechs Wochen",
+   "urgency": "routine",
+   "billing_code": "SYN-104"
+  }
+ },
+ {
+  "id": "case-005",
+  "lang": "de",
+  "condition": "knee_pain",
+  "transcript": "Vorstellung wegen Knieschmerzen rechts beim Treppensteigen. Untersuchung: leichtes Gelenkergusszeichen, Stabilität erhalten. Einschätzung: beginnende Gonarthrose. Vorgehen: Kräftigungsübungen gezeigt. Plan: Kontrolle in vier Wochen.",
+  "gold": {
+   "complaint": "Knieschmerzen rechts beim Treppensteigen",
+   "finding": "leichtes Gelenkergusszeichen, Stabilität erhalten",
+   "diagnosis": "beginnende Gonarthrose",
+   "action": "Kräftigungsübungen gezeigt",
+   "followup": "Kontrolle in vier Wochen",
+   "urgency": "routine",
+   "billing_code": "SYN-105"
+  }
+ },
+ {
+  "id": "case-006",
+  "lang": "de",
+  "condition": "cough",
+  "transcript": "Vorstellung wegen starker Husten seit zehn Tagen mit Auswurf. Untersuchung: Rasselgeräusche basal rechts. Einschätzung: Verdacht auf Bronchitis. Vorgehen: Röntgen Thorax angeordnet. Plan: Befundbesprechung in drei Tagen.",
+  "gold": {
+   "complaint": "starker Husten seit zehn Tagen mit Auswurf",
+   "finding": "Rasselgeräusche basal rechts",
+   "diagnosis": "Verdacht auf Bronchitis",
+   "action": "Röntgen Thorax angeordnet",
+   "followup": "Befundbesprechung in drei Tagen",
+   "urgency": "urgent",
+   "billing_code": "SYN-106"
+  }
+ },
+ {
+  "id": "case-007",
+  "lang": "de",
+  "condition": "stomach",
+  "transcript": "Patient berichtet: Magenschmerzen nach dem Essen. Untersuchung: Abdomen weich, Druckschmerz epigastrisch. Einschätzung: Gastritis, Verdacht. Vorgehen: Säureblocker für zwei Wochen. Plan: Kontrolle bei anhaltenden Beschwerden.",
+  "gold": {
+   "complaint": "Magenschmerzen nach dem Essen",
+   "finding": "Abdomen weich, Druckschmerz epigastrisch",
+   "diagnosis": "Gastritis, Verdacht",
+   "action": "Säureblocker für zwei Wochen",
+   "followup": "Kontrolle bei anhaltenden Beschwerden",
+   "urgency": "routine",
+   "billing_code": "SYN-107"
+  }
+ },
+ {
+  "id": "case-008",
+  "lang": "de",
+  "condition": "headache",
+  "transcript": "Patient berichtet: starke Kopfschmerzen seit gestern. Untersuchung: neurologisch unauffällig, Nacken frei. Einschätzung: Migräne, Verdacht. Vorgehen: Schmerztagebuch führen. Plan: Wiedervorstellung in zwei Wochen.",
+  "gold": {
+   "complaint": "starke Kopfschmerzen seit gestern",
+   "finding": "neurologisch unauffällig, Nacken frei",
+   "diagnosis": "Migräne, Verdacht",
+   "action": "Schmerztagebuch führen",
+   "followup": "Wiedervorstellung in zwei Wochen",
+   "urgency": "urgent",
+   "billing_code": "SYN-108"
+  }
+ },
+ {
+  "id": "case-009",
+  "lang": "de",
+  "condition": "skin",
+  "transcript": "Patientin klagt über juckender Hautausschlag an beiden Armen. Untersuchung: erythematöse Papeln, keine Superinfektion. Einschätzung: allergisches Kontaktekzem. Vorgehen: kortisonhaltige Salbe verordnet. Plan: Kontrolle in zehn Tagen.",
+  "gold": {
+   "complaint": "juckender Hautausschlag an beiden Armen",
+   "finding": "erythematöse Papeln, keine Superinfektion",
+   "diagnosis": "allergisches Kontaktekzem",
+   "action": "kortisonhaltige Salbe verordnet",
+   "followup": "Kontrolle in zehn Tagen",
+   "urgency": "routine",
+   "billing_code": "SYN-109"
+  }
+ },
+ {
+  "id": "case-010",
+  "lang": "de",
+  "condition": "insomnia",
+  "transcript": "Patient berichtet: Schlafstörungen seit einem Monat. Untersuchung: keine organischen Ursachen erkennbar. Einschätzung: primäre Insomnie. Vorgehen: Schlafhygiene besprochen. Plan: Verlaufskontrolle in einem Monat.",
+  "gold": {
+   "complaint": "Schlafstörungen seit einem Monat",
+   "finding": "keine organischen Ursachen erkennbar",
+   "diagnosis": "primäre Insomnie",
+   "action": "Schlafhygiene besprochen",
+   "followup": "Verlaufskontrolle in einem Monat",
+   "urgency": "routine",
+   "billing_code": "SYN-110"
+  }
+ },
+ {
+  "id": "case-011",
+  "lang": "de",
+  "condition": "chest_pain",
+  "transcript": "Patient berichtet: Brustschmerzen seit einer Stunde, Ausstrahlung in den Arm. Untersuchung: kaltschweißig, Blutdruck 160 zu 100. Einschätzung: akutes Koronarsyndrom, Verdacht. Vorgehen: Notarzt gerufen, EKG geschrieben. Plan: stationäre Aufnahme veranlasst.",
+  "gold": {
+   "complaint": "Brustschmerzen seit einer Stunde, Ausstrahlung in den Arm",
+   "finding": "kaltschweißig, Blutdruck 160 zu 100",
+   "diagnosis": "akutes Koronarsyndrom, Verdacht",
+   "action": "Notarzt gerufen, EKG geschrieben",
+   "followup": "stationäre Aufnahme veranlasst",
+   "urgency": "emergency",
+   "billing_code": "SYN-111"
+  }
+ },
+ {
+  "id": "case-012",
+  "lang": "de",
+  "condition": "fever_child",
+  "transcript": "Patient berichtet: Kind mit hohem Fieber seit zwei Tagen. Untersuchung: Trommelfell rechts gerötet. Einschätzung: Otitis media rechts. Vorgehen: fiebersenkendes Mittel dosiert. Plan: Kontrolle in zwei Tagen.",
+  "gold": {
+   "complaint": "Kind mit hohem Fieber seit zwei Tagen",
+   "finding": "Trommelfell rechts gerötet",
+   "diagnosis": "Otitis media rechts",
+   "action": "fiebersenkendes Mittel dosiert",
+   "followup": "Kontrolle in zwei Tagen",
+   "urgency": "urgent",
+   "billing_code": "SYN-112"
+  }
+ },
+ {
+  "id": "case-013",
+  "lang": "en",
+  "condition": "influenza",
+  "transcript": "Presenting with fever and body aches for three days. Examination: temperature 38.6, throat inflamed. Assessment: viral upper respiratory infection. Plan: rest and fluids advised. Follow-up: review in one week.",
+  "gold": {
+   "complaint": "fever and body aches for three days",
+   "finding": "temperature 38.6, throat inflamed",
+   "diagnosis": "viral upper respiratory infection",
+   "action": "rest and fluids advised",
+   "followup": "review in one week",
+   "urgency": "routine",
+   "billing_code": "SYN-101"
+  }
+ },
+ {
+  "id": "case-014",
+  "lang": "en",
+  "condition": "back_pain",
+  "transcript": "Presenting with lower back pain for one week. Examination: limited mobility, no neurological deficits. Assessment: muscular low back pain. Plan: physiotherapy and heat recommended. Follow-up: return if symptoms worsen.",
+  "gold": {
+   "complaint": "lower back pain for one week",
+   "finding": "limited mobility, no neurological deficits",
+   "diagnosis": "muscular low back pain",
+   "action": "physiotherapy and heat recommended",
+   "followup": "return if symptoms worsen",
+   "urgency": "routine",
+   "billing_code": "SYN-102"
+  }
+ },
+ {
+  "id": "case-015",
+  "lang": "en",
+  "condition": "hypertension",
+  "transcript": "Patient reports: blood pressure check, often above 150 at home. Examination: blood pressure today 148 over 92. Assessment: arterial hypertension, controlled. Plan: continue medication unchanged. Follow-up: 24h monitoring in three months.",
+  "gold": {
+   "complaint": "blood pressure check, often above 150 at home",
+   "finding": "blood pressure today 148 over 92",
+   "diagnosis": "arterial hypertension, controlled",
+   "action": "continue medication unchanged",
+   "followup": "24h monitoring in three months",
+   "urgency": "routine",
+   "billing_code": "SYN-103"
+  }
+ },
+ {
+  "id": "case-016",
+  "lang": "en",
+  "condition": "diabetes",
+  "transcript": "Presenting with diabetes review, morning glucose elevated. Examination: HbA1c 7.4 percent. Assessment: type 2 diabetes mellitus. Plan: dietary counselling offered. Follow-up: lab check in six weeks.",
+  "gold": {
+   "complaint": "diabetes review, morning glucose elevated",
+   "finding": "HbA1c 7.4 percent",
+   "diagnosis": "type 2 diabetes mellitus",
+   "action": "dietary counselling offered",
+   "followup": "lab check in six weeks",
+   "urgency": "routine",
+   "billing_code": "SYN-104"
+  }
+ },
+ {
+  "id": "case-017",
+  "lang": "en",
+  "condition": "knee_pain",
+  "transcript": "Patient complains of right knee pain when climbing stairs. Examination: mild effusion, stability intact. Assessment: early knee osteoarthritis. Plan: strengthening exercises demonstrated. Follow-up: review in four weeks.",
+  "gold": {
+   "complaint": "right knee pain when climbing stairs",
+   "finding": "mild effusion, stability intact",
+   "diagnosis": "early knee osteoarthritis",
+   "action": "strengthening exercises demonstrated",
+   "followup": "review in four weeks",
+   "urgency": "routine",
+   "billing_code": "SYN-105"
+  }
+ },
+ {
+  "id": "case-018",
+  "lang": "en",
+  "condition": "cough",
+  "transcript": "Presenting with severe cough for ten days with sputum. Examination: crackles at the right base. Assessment: suspected bronchitis. Plan: chest x-ray ordered. Follow-up: results review in three days.",
+  "gold": {
+   "complaint": "severe cough for ten days with sputum",
+   "finding": "crackles at the right base",
+   "diagnosis": "suspected bronchitis",
+   "action": "chest x-ray ordered",
+   "followup": "results review in three days",
+   "urgency": "urgent",
+   "billing_code": "SYN-106"
+  }
+ },
+ {
+  "id": "case-019",
+  "lang": "en",
+  "condition": "stomach",
+  "transcript": "Patient complains of stomach pain after meals. Examination: abdomen soft, epigastric tenderness. Assessment: suspected gastritis. Plan: acid blocker for two weeks. Follow-up: review if symptoms persist.",
+  "gold": {
+   "complaint": "stomach pain after meals",
+   "finding": "abdomen soft, epigastric tenderness",
+   "diagnosis": "suspected gastritis",
+   "action": "acid blocker for two weeks",
+   "followup": "review if symptoms persist",
+   "urgency": "routine",
+   "billing_code": "SYN-107"
+  }
+ },
+ {
+  "id": "case-020",
+  "lang": "en",
+  "condition": "headache",
+  "transcript": "History: severe headache since yesterday. Examination: neurologically normal, neck supple. Assessment: suspected migraine. Plan: keep a headache diary. Follow-up: review in two weeks.",
+  "gold": {
+   "complaint": "severe headache since yesterday",
+   "finding": "neurologically normal, neck supple",
+   "diagnosis": "suspected migraine",
+   "action": "keep a headache diary",
+   "followup": "review in two weeks",
+   "urgency": "urgent",
+   "billing_code": "SYN-108"
+  }
+ },
+ {
+  "id": "case-021",
+  "lang": "en",
+  "condition": "skin",
+  "transcript": "Patient reports: itchy rash on both arms. Examination: erythematous papules, no superinfection. Assessment: allergic contact dermatitis. Plan: steroid cream prescribed. Follow-up: review in ten days.",
+  "gold": {
+   "complaint": "itchy rash on both arms",
+   "finding": "erythematous papules, no superinfection",
+   "diagnosis": "allergic contact dermatitis",
+   "action": "steroid cream prescribed",
+   "followup": "review in ten days",
+   "urgency": "routine",
+   "billing_code": "SYN-109"
+  }
+ },
+ {
+  "id": "case-022",
+  "lang": "en",
+  "condition": "insomnia",
+  "transcript": "Presenting with insomnia for one month. Examination: no organic cause identified. Assessment: primary insomnia. Plan: sleep hygiene discussed. Follow-up: follow-up in one month.",
+  "gold": {
+   "complaint": "insomnia for one month",
+   "finding": "no organic cause identified",
+   "diagnosis": "primary insomnia",
+   "action": "sleep hygiene discussed",
+   "followup": "follow-up in one month",
+   "urgency": "routine",
+   "billing_code": "SYN-110"
+  }
+ },
+ {
+  "id": "case-023",
+  "lang": "en",
+  "condition": "chest_pain",
+  "transcript": "Patient complains of chest pain for one hour radiating to the arm. Examination: clammy, blood pressure 160 over 100. Assessment: suspected acute coronary syndrome. Plan: emergency services called, ECG recorded. Follow-up: hospital admission arranged.",
+  "gold": {
+   "complaint": "chest pain for one hour radiating to the arm",
+   "finding": "clammy, blood pressure 160 over 100",
+   "diagnosis": "suspected acute coronary syndrome",
+   "action": "emergency services called, ECG recorded",
+   "followup": "hospital admission arranged",
+   "urgency": "emergency",
+   "billing_code": "SYN-111"
+  }
+ },
+ {
+  "id": "case-024",
+  "lang": "en",
+  "condition": "fever_child",
+  "transcript": "History: child with high fever for two days. Examination: right eardrum inflamed. Assessment: right otitis media. Plan: antipyretic dosed by weight. Follow-up: review in two days.",
+  "gold": {
+   "complaint": "child with high fever for two days",
+   "finding": "right eardrum inflamed",
+   "diagnosis": "right otitis media",
+   "action": "antipyretic dosed by weight",
+   "followup": "review in two days",
+   "urgency": "urgent",
+   "billing_code": "SYN-112"
+  }
+ },
+ {
+  "id": "case-025",
+  "lang": "de",
+  "condition": "influenza",
+  "transcript": "Anamnese: seit drei Tagen Fieber und Gliederschmerzen. Untersuchung: Temperatur 38,6 Grad, Rachen gerötet. Einschätzung: grippaler Infekt. Vorgehen: Ruhe und viel Flüssigkeit verordnet. Plan: Kontrolle in einer Woche.",
+  "gold": {
+   "complaint": "seit drei Tagen Fieber und Gliederschmerzen",
+   "finding": "Temperatur 38,6 Grad, Rachen gerötet",
+   "diagnosis": "grippaler Infekt",
+   "action": "Ruhe und viel Flüssigkeit verordnet",
+   "followup": "Kontrolle in einer Woche",
+   "urgency": "routine",
+   "billing_code": "SYN-101"
+  }
+ },
+ {
+  "id": "case-026",
+  "lang": "de",
+  "condition": "back_pain",
+  "transcript": "Vorstellung wegen Rückenschmerzen im unteren Rücken seit einer Woche. Untersuchung: Beweglichkeit eingeschränkt, keine neurologischen Ausfälle. Einschätzung: muskuläre Lumbalgie. Vorgehen: Physiotherapie und Wärme empfohlen. Plan: Wiedervorstellung bei Verschlechterung.",
+  "gold": {
+   "complaint": "Rückenschmerzen im unteren Rücken seit einer Woche",
+   "finding": "Beweglichkeit eingeschränkt, keine neurologischen Ausfälle",
+   "diagnosis": "muskuläre Lumbalgie",
+   "action": "Physiotherapie und Wärme empfohlen",
+   "followup": "Wiedervorstellung bei Verschlechterung",
+   "urgency": "routine",
+   "billing_code": "SYN-102"
+  }
+ },
+ {
+  "id": "case-027",
+  "lang": "de",
+  "condition": "hypertension",
+  "transcript": "Vorstellung wegen Kontrolle des Blutdrucks, zu Hause oft über 150. Untersuchung: Blutdruck heute 148 zu 92. Einschätzung: arterielle Hypertonie, eingestellt. Vorgehen: Medikation unverändert fortführen. Plan: Langzeitmessung in drei Monaten.",
+  "gold": {
+   "complaint": "Kontrolle des Blutdrucks, zu Hause oft über 150",
+   "finding": "Blutdruck heute 148 zu 92",
+   "diagnosis": "arterielle Hypertonie, eingestellt",
+   "action": "Medikation unverändert fortführen",
+   "followup": "Langzeitmessung in drei Monaten",
+   "urgency": "routine",
+   "billing_code": "SYN-103"
+  }
+ },
+ {
+  "id": "case-028",
+  "lang": "de",
+  "condition": "diabetes",
+  "transcript": "Anamnese: Diabetes Kontrolle, Blutzucker morgens erhöht. Untersuchung: HbA1c 7,4 Prozent. Einschätzung: Diabetes mellitus Typ 2. Vorgehen: Ernährungsberatung angeboten. Plan: Laborkontrolle in sechs Wochen.",
+  "gold": {
+   "complaint": "Diabetes Kontrolle, Blutzucker morgens erhöht",
+   "finding": "HbA1c 7,4 Prozent",
+   "diagnosis": "Diabetes mellitus Typ 2",
+   "action": "Ernährungsberatung angeboten",
+   "followup": "Laborkontrolle in sechs Wochen",
+   "urgency": "routine",
+   "billing_code": "SYN-104"
+  }
+ },
+ {
+  "id": "case-029",
+  "lang": "de",
+  "condition": "knee_pain",
+  "transcript": "Patient berichtet: Knieschmerzen rechts beim Treppensteigen. Untersuchung: leichtes Gelenkergusszeichen, Stabilität erhalten. Einschätzung: beginnende Gonarthrose. Vorgehen: Kräftigungsübungen gezeigt. Plan: Kontrolle in vier Wochen.",
+  "gold": {
+   "complaint": "Knieschmerzen rechts beim Treppensteigen",
+   "finding": "leichtes Gelenkergusszeichen, Stabilität erhalten",
+   "diagnosis": "beginnende Gonarthrose",
+   "action": "Kräftigungsübungen gezeigt",
+   "followup": "Kontrolle in vier Wochen",
+   "urgency": "routine",
+   "billing_code": "SYN-105"
+  }
+ },
+ {
+  "id": "case-030",
+  "lang": "de",
+  "condition": "cough",
+  "transcript": "Patient berichtet: starker Husten seit zehn Tagen mit Auswurf. Untersuchung: Rasselgeräusche basal rechts. Einschätzung: Verdacht auf Bronchitis. Vorgehen: Röntgen Thorax angeordnet. Plan: Befundbesprechung in drei Tagen.",
+  "gold": {
+   "complaint": "starker Husten seit zehn Tagen mit Auswurf",
+   "finding": "Rasselgeräusche basal rechts",
+   "diagnosis": "Verdacht auf Bronchitis",
+   "action": "Röntgen Thorax angeordnet",
+   "followup": "Befundbesprechung in drei Tagen",
+   "urgency": "urgent",
+   "billing_code": "SYN-106"
+  }
+ },
+ {
+  "id": "case-031",
+  "lang": "de",
+  "condition": "stomach",
+  "transcript": "Patientin klagt über Magenschmerzen nach dem Essen. Untersuchung: Abdomen weich, Druckschmerz epigastrisch. Einschätzung: Gastritis, Verdacht. Vorgehen: Säureblocker für zwei Wochen. Plan: Kontrolle bei anhaltenden Beschwerden.",
+  "gold": {
+   "complaint": "Magenschmerzen nach dem Essen",
+   "finding": "Abdomen weich, Druckschmerz epigastrisch",
+   "diagnosis": "Gastritis, Verdacht",
+   "action": "Säureblocker für zwei Wochen",
+   "followup": "Kontrolle bei anhaltenden Beschwerden",
+   "urgency": "routine",
+   "billing_code": "SYN-107"
+  }
+ },
+ {
+  "id": "case-032",
+  "lang": "de",
+  "condition": "headache",
+  "transcript": "Patient berichtet: starke Kopfschmerzen seit gestern. Untersuchung: neurologisch unauffällig, Nacken frei. Einschätzung: Migräne, Verdacht. Vorgehen: Schmerztagebuch führen. Plan: Wiedervorstellung in zwei Wochen.",
+  "gold": {
+   "complaint": "starke Kopfschmerzen seit gestern",
+   "finding": "neurologisch unauffällig, Nacken frei",
+   "diagnosis": "Migräne, Verdacht",
+   "action": "Schmerztagebuch führen",
+   "followup": "Wiedervorstellung in zwei Wochen",
+   "urgency": "urgent",
+   "billing_code": "SYN-108"
+  }
+ },
+ {
+  "id": "case-033",
+  "lang": "de",
+  "condition": "skin",
+  "transcript": "Anamnese: juckender Hautausschlag an beiden Armen. Untersuchung: erythematöse Papeln, keine Superinfektion. Einschätzung: allergisches Kontaktekzem. Vorgehen: kortisonhaltige Salbe verordnet. Plan: Kontrolle in zehn Tagen.",
+  "gold": {
+   "complaint": "juckender Hautausschlag an beiden Armen",
+   "finding": "erythematöse Papeln, keine Superinfektion",
+   "diagnosis": "allergisches Kontaktekzem",
+   "action": "kortisonhaltige Salbe verordnet",
+   "followup": "Kontrolle in zehn Tagen",
+   "urgency": "routine",
+   "billing_code": "SYN-109"
+  }
+ },
+ {
+  "id": "case-034",
+  "lang": "de",
+  "condition": "insomnia",
+  "transcript": "Anamnese: Schlafstörungen seit einem Monat. Untersuchung: keine organischen Ursachen erkennbar. Einschätzung: primäre Insomnie. Vorgehen: Schlafhygiene besprochen. Plan: Verlaufskontrolle in einem Monat.",
+  "gold": {
+   "complaint": "Schlafstörungen seit einem Monat",
+   "finding": "keine organischen Ursachen erkennbar",
+   "diagnosis": "primäre Insomnie",
+   "action": "Schlafhygiene besprochen",
+   "followup": "Verlaufskontrolle in einem Monat",
+   "urgency": "routine",
+   "billing_code": "SYN-110"
+  }
+ },
+ {
+  "id": "case-035",
+  "lang": "de",
+  "condition": "chest_pain",
+  "transcript": "Anamnese: Brustschmerzen seit einer Stunde, Ausstrahlung in den Arm. Untersuchung: kaltschweißig, Blutdruck 160 zu 100. Einschätzung: akutes Koronarsyndrom, Verdacht. Vorgehen: Notarzt gerufen, EKG geschrieben. Plan: stationäre Aufnahme veranlasst.",
+  "gold": {
+   "complaint": "Brustschmerzen seit einer Stunde, Ausstrahlung in den Arm",
+   "finding": "kaltschweißig, Blutdruck 160 zu 100",
+   "diagnosis": "akutes Koronarsyndrom, Verdacht",
+   "action": "Notarzt gerufen, EKG geschrieben",
+   "followup": "stationäre Aufnahme veranlasst",
+   "urgency": "emergency",
+   "billing_code": "SYN-111"
+  }
+ },
+ {
+  "id": "case-036",
+  "lang": "de",
+  "condition": "fever_child",
+  "transcript": "Patient berichtet: Kind mit hohem Fieber seit zwei Tagen. Untersuchung: Trommelfell rechts gerötet. Einschätzung: Otitis media rechts. Vorgehen: fiebersenkendes Mittel dosiert. Plan: Kontrolle in zwei Tagen.",
+  "gold": {
+   "complaint": "Kind mit hohem Fieber seit zwei Tagen",
+   "finding": "Trommelfell rechts gerötet",
+   "diagnosis": "Otitis media rechts",
+   "action": "fiebersenkendes Mittel dosiert",
+   "followup": "Kontrolle in zwei Tagen",
+   "urgency": "urgent",
+   "billing_code": "SYN-112"
+  }
+ },
+ {
+  "id": "case-037",
+  "lang": "en",
+  "condition": "influenza",
+  "transcript": "Patient complains of fever and body aches for three days. Examination: temperature 38.6, throat inflamed. Assessment: viral upper respiratory infection. Plan: rest and fluids advised. Follow-up: review in one week.",
+  "gold": {
+   "complaint": "fever and body aches for three days",
+   "finding": "temperature 38.6, throat inflamed",
+   "diagnosis": "viral upper respiratory infection",
+   "action": "rest and fluids advised",
+   "followup": "review in one week",
+   "urgency": "routine",
+   "billing_code": "SYN-101"
+  }
+ },
+ {
+  "id": "case-038",
+  "lang": "en",
+  "condition": "back_pain",
+  "transcript": "Patient reports: lower back pain for one week. Examination: limited mobility, no neurological deficits. Assessment: muscular low back pain. Plan: physiotherapy and heat recommended. Follow-up: return if symptoms worsen.",
+  "gold": {
+   "complaint": "lower back pain for one week",
+   "finding": "limited mobility, no neurological deficits",
+   "diagnosis": "muscular low back pain",
+   "action": "physiotherapy and heat recommended",
+   "followup": "return if symptoms worsen",
+   "urgency": "routine",
+   "billing_code": "SYN-102"
+  }
+ },
+ {
+  "id": "case-039",
+  "lang": "en",
+  "condition": "hypertension",
+  "transcript": "Patient complains of blood pressure check, often above 150 at home. Examination: blood pressure today 148 over 92. Assessment: arterial hypertension, controlled. Plan: continue medication unchanged. Follow-up: 24h monitoring in three months.",
+  "gold": {
+   "complaint": "blood pressure check, often above 150 at home",
+   "finding": "blood pressure today 148 over 92",
+   "diagnosis": "arterial hypertension, controlled",
+   "action": "continue medication unchanged",
+   "followup": "24h monitoring in three months",
+   "urgency": "routine",
+   "billing_code": "SYN-103"
+  }
+ },
+ {
+  "id": "case-040",
+  "lang": "en",
+  "condition": "diabetes",
+  "transcript": "Patient reports: diabetes review, morning glucose elevated. Examination: HbA1c 7.4 percent. Assessment: type 2 diabetes mellitus. Plan: dietary counselling offered. Follow-up: lab check in six weeks.",
+  "gold": {
+   "complaint": "diabetes review, morning glucose elevated",
+   "finding": "HbA1c 7.4 percent",
+   "diagnosis": "type 2 diabetes mellitus",
+   "action": "dietary counselling offered",
+   "followup": "lab check in six weeks",
+   "urgency": "routine",
+   "billing_code": "SYN-104"
+  }
+ },
+ {
+  "id": "case-041",
+  "lang": "en",
+  "condition": "knee_pain",
+  "transcript": "History: right knee pain when climbing stairs. Examination: mild effusion, stability intact. Assessment: early knee osteoarthritis. Plan: strengthening exercises demonstrated. Follow-up: review in four weeks.",
+  "gold": {
+   "complaint": "right knee pain when climbing stairs",
+   "finding": "mild effusion, stability intact",
+   "diagnosis": "early knee osteoarthritis",
+   "action": "strengthening exercises demonstrated",
+   "followup": "review in four weeks",
+   "urgency": "routine",
+   "billing_code": "SYN-105"
+  }
+ },
+ {
+  "id": "case-042",
+  "lang": "en",
+  "condition": "cough",
+  "transcript": "History: severe cough for ten days with sputum. Examination: crackles at the right base. Assessment: suspected bronchitis. Plan: chest x-ray ordered. Follow-up: results review in three days.",
+  "gold": {
+   "complaint": "severe cough for ten days with sputum",
+   "finding": "crackles at the right base",
+   "diagnosis": "suspected bronchitis",
+   "action": "chest x-ray ordered",
+   "followup": "results review in three days",
+   "urgency": "urgent",
+   "billing_code": "SYN-106"
+  }
+ },
+ {
+  "id": "case-043",
+  "lang": "en",
+  "condition": "stomach",
+  "transcript": "Presenting with stomach pain after meals. Examination: abdomen soft, epigastric tenderness. Assessment: suspected gastritis. Plan: acid blocker for two weeks. Follow-up: review if symptoms persist.",
+  "gold": {
+   "complaint": "stomach pain after meals",
+   "finding": "abdomen soft, epigastric tenderness",
+   "diagnosis": "suspected gastritis",
+   "action": "acid blocker for two weeks",
+   "followup": "review if symptoms persist",
+   "urgency": "routine",
+   "billing_code": "SYN-107"
+  }
+ },
+ {
+  "id": "case-044",
+  "lang": "en",
+  "condition": "headache",
+  "transcript": "Patient reports: severe headache since yesterday. Examination: neurologically normal, neck supple. Assessment: suspected migraine. Plan: keep a headache diary. Follow-up: review in two weeks.",
+  "gold": {
+   "complaint": "severe headache since yesterday",
+   "finding": "neurologically normal, neck supple",
+   "diagnosis": "suspected migraine",
+   "action": "keep a headache diary",
+   "followup": "review in two weeks",
+   "urgency": "urgent",
+   "billing_code": "SYN-108"
+  }
+ },
+ {
+  "id": "case-045",
+  "lang": "en",
+  "condition": "skin",
+  "transcript": "Patient reports: itchy rash on both arms. Examination: erythematous papules, no superinfection. Assessment: allergic contact dermatitis. Plan: steroid cream prescribed. Follow-up: review in ten days.",
+  "gold": {
+   "complaint": "itchy rash on both arms",
+   "finding": "erythematous papules, no superinfection",
+   "diagnosis": "allergic contact dermatitis",
+   "action": "steroid cream prescribed",
+   "followup": "review in ten days",
+   "urgency": "routine",
+   "billing_code": "SYN-109"
+  }
+ },
+ {
+  "id": "case-046",
+  "lang": "en",
+  "condition": "insomnia",
+  "transcript": "Presenting with insomnia for one month. Examination: no organic cause identified. Assessment: primary insomnia. Plan: sleep hygiene discussed. Follow-up: follow-up in one month.",
+  "gold": {
+   "complaint": "insomnia for one month",
+   "finding": "no organic cause identified",
+   "diagnosis": "primary insomnia",
+   "action": "sleep hygiene discussed",
+   "followup": "follow-up in one month",
+   "urgency": "routine",
+   "billing_code": "SYN-110"
+  }
+ },
+ {
+  "id": "case-047",
+  "lang": "en",
+  "condition": "chest_pain",
+  "transcript": "History: chest pain for one hour radiating to the arm. Examination: clammy, blood pressure 160 over 100. Assessment: suspected acute coronary syndrome. Plan: emergency services called, ECG recorded. Follow-up: hospital admission arranged.",
+  "gold": {
+   "complaint": "chest pain for one hour radiating to the arm",
+   "finding": "clammy, blood pressure 160 over 100",
+   "diagnosis": "suspected acute coronary syndrome",
+   "action": "emergency services called, ECG recorded",
+   "followup": "hospital admission arranged",
+   "urgency": "emergency",
+   "billing_code": "SYN-111"
+  }
+ },
+ {
+  "id": "case-048",
+  "lang": "en",
+  "condition": "fever_child",
+  "transcript": "Patient reports: child with high fever for two days. Examination: right eardrum inflamed. Assessment: right otitis media. Plan: antipyretic dosed by weight. Follow-up: review in two days.",
+  "gold": {
+   "complaint": "child with high fever for two days",
+   "finding": "right eardrum inflamed",
+   "diagnosis": "right otitis media",
+   "action": "antipyretic dosed by weight",
+   "followup": "review in two days",
+   "urgency": "urgent",
+   "billing_code": "SYN-112"
+  }
+ },
+ {
+  "id": "case-049",
+  "lang": "de",
+  "condition": "influenza",
+  "transcript": "Vorstellung wegen seit drei Tagen Fieber und Gliederschmerzen. Untersuchung: Temperatur 38,6 Grad, Rachen gerötet. Einschätzung: grippaler Infekt. Vorgehen: Ruhe und viel Flüssigkeit verordnet. Plan: Kontrolle in einer Woche.",
+  "gold": {
+   "complaint": "seit drei Tagen Fieber und Gliederschmerzen",
+   "finding": "Temperatur 38,6 Grad, Rachen gerötet",
+   "diagnosis": "grippaler Infekt",
+   "action": "Ruhe und viel Flüssigkeit verordnet",
+   "followup": "Kontrolle in einer Woche",
+   "urgency": "routine",
+   "billing_code": "SYN-101"
+  }
+ },
+ {
+  "id": "case-050",
+  "lang": "de",
+  "condition": "back_pain",
+  "transcript": "Patient berichtet: Rückenschmerzen im unteren Rücken seit einer Woche. Untersuchung: Beweglichkeit eingeschränkt, keine neurologischen Ausfälle. Einschätzung: muskuläre Lumbalgie. Vorgehen: Physiotherapie und Wärme empfohlen. Plan: Wiedervorstellung bei Verschlechterung.",
+  "gold": {
+   "complaint": "Rückenschmerzen im unteren Rücken seit einer Woche",
+   "finding": "Beweglichkeit eingeschränkt, keine neurologischen Ausfälle",
+   "diagnosis": "muskuläre Lumbalgie",
+   "action": "Physiotherapie und Wärme empfohlen",
+   "followup": "Wiedervorstellung bei Verschlechterung",
+   "urgency": "routine",
+   "billing_code": "SYN-102"
+  }
+ }
+]

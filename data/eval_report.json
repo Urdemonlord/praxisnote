@@ -1,0 +1,18 @@
+{
+ "cases": 50,
+ "provider": "rules (no LLM key in eval env)",
+ "field_accuracy": {
+  "complaint": 1.0,
+  "finding": 1.0,
+  "diagnosis": 1.0,
+  "action": 1.0,
+  "followup": 1.0,
+  "urgency": 1.0,
+  "billing_code": 1.0
+ },
+ "overall_field_accuracy": 1.0,
+ "latency_ms_p50": 0.7,
+ "latency_ms_max": 28.23,
+ "sample_failures": [],
+ "limit": "synthetic templates, proves pipeline mechanics, not clinical validity or real-world accuracy"
+}
